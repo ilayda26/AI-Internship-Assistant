@@ -1,298 +1,393 @@
-# Software Requirements Specification
-## CareerPath – AI-Powered Internship & Early-Career Application Assistant
+# CareerPath — Software Requirements Specification
 
-**Version:** 2.0
+## 1. Project Overview
 
-## 1. Introduction
+CareerPath is an AI-powered web application designed to help university students and recent graduates discover suitable internships and entry-level job opportunities.
 
-### 1.1 Purpose
+The platform combines explainable job matching, skill evidence analysis, hypothetical skill simulation, career guidance and application management.
 
-CareerPath is an AI-powered web application designed to help university students, recent graduates and early-career candidates discover suitable internship and entry-level opportunities.
+Companies can publish opportunities, review applications and evaluate candidate profiles based on relevant skills and supporting evidence.
 
-The platform compares candidate profiles with job requirements and provides understandable explanations of matching results. It also connects skills with supporting evidence from projects and experience, helping students understand their strengths and identify areas that may need improvement.
+The initial target market is Germany. However, the current system does not enforce geographical restrictions.
 
-### 1.2 Scope
+## 2. Project Objectives
 
-The initial implementation focuses on the German job market.
+- Simplify the internship and early-career job search process.
+- Recommend opportunities based on candidate profiles and job requirements.
+- Provide transparent explanations for matching results.
+- Connect candidate skills with supporting evidence.
+- Identify missing or insufficiently documented skills.
+- Allow students to explore hypothetical skill improvements.
+- Provide AI-assisted career guidance and CV suggestions.
+- Support CV management and application tracking.
+- Enable companies to manage opportunities and review applicants.
+- Evaluate the functionality and reliability of the implemented system.
 
-The application will support:
-- Student profiles and career preferences.
-- Company profiles and job listings.
-- AI-supported job matching and explanations.
-- Evidence-based skill assessment.
-- CV management.
-- Internal and external job applications.
-- Application tracking.
+## 3. Target Users
 
-The project is developed as an individual academic project, with potential for future expansion.
+### Students and Recent Graduates
 
-### 1.3 Main Differentiating Features
+Users searching for internships and entry-level employment opportunities.
 
-**Explainable AI Job Matching**
+### Companies
 
-Instead of displaying only a matching percentage, CareerPath explains which candidate skills and qualifications correspond to job requirements and why an opportunity is recommended.
+Employers publishing opportunities and reviewing submitted applications.
 
-**Skill Evidence Map**
+### Administrators
 
-The system connects skills with supporting information from projects and work experience. It distinguishes between self-reported skills and skills supported by profile evidence.
+Authorised users responsible for manually adding external opportunities and closing listings.
 
-These two features form the central identity of CareerPath.
+## 4. Technology Stack
 
-A What-If Skill Simulator may be introduced as an additional feature if development time allows.
+| Component | Technology |
+|---|---|
+| Frontend | React.js, Vite |
+| Styling | CSS |
+| Backend | Python, FastAPI |
+| Database | PostgreSQL |
+| ORM | SQLAlchemy |
+| Database Migrations | Alembic |
+| Data Validation | Pydantic |
+| Authentication | JWT |
+| Natural Language Processing | scikit-learn, TF-IDF, Cosine Similarity |
+| Primary AI Provider | Google Gemini |
+| Secondary AI Provider | Groq, GPT-OSS |
+| PDF Processing | ReportLab, pypdf |
+| Automated Testing | unittest |
+| Static Code Analysis | ESLint |
+| Version Control | Git and GitHub |
 
-## 2. Overall Description
+## 5. Requirement Status
 
-### 2.1 User Roles
+| Status | Description |
+|---|---|
+| Implemented | The feature has been developed. Full verification has not yet been completed. |
+| Tested | The stated functional scenario has been successfully tested. |
+| Partial | A limited version of the original requirement has been implemented. |
+| Deferred | The feature is outside the current prototype scope. |
 
-- **Student:** Creates a profile, explores opportunities, reviews matching results and manages applications.
-- **Company:** Creates a company profile, publishes opportunities and manages applications to its own listings.
-- **Administrator:** Manages users, moderates listings and manually adds permitted external opportunities.
+## 6. Functional Requirements
 
-### 2.2 Target Market
+### 6.1 Student Management
 
-The first implementation focuses on students and recent graduates looking for internships and entry-level positions in Germany.
-
-### 2.3 Approved Technology Stack
-
-| Layer | Technology | Purpose |
+| ID | Requirement | Status |
 |---|---|---|
-| Frontend | React + JavaScript | User interface |
-| Frontend tooling | Vite | Development and build tooling |
-| Styling | CSS | Interface design and responsive layouts |
-| Backend | Python + FastAPI | REST API and application logic |
-| Database | PostgreSQL | Relational data storage |
-| Database access | SQLAlchemy | Database models and queries |
-| Database migrations | Alembic | Database schema management |
-| Data validation | Pydantic | API data validation |
-| AI/NLP baseline | scikit-learn | Structured matching and baseline evaluation |
-| Semantic matching | Sentence Transformers | Semantic comparison of profiles and job requirements |
-| Testing | Pytest | Backend and AI testing |
-| Version control | Git and GitHub | Source control and documentation |
+| FR-S01 | Register and log in as a student | Tested |
+| FR-S02 | Create and update a personal profile | Tested |
+| FR-S03 | Manage education information | Partial |
+| FR-S04 | Add, update and remove skills | Tested |
+| FR-S05 | Manage work experience information | Partial |
+| FR-S06 | Add academic and personal project information | Partial |
+| FR-S07 | Add GitHub and portfolio links as supporting evidence | Implemented |
+| FR-S08 | Manage career preferences | Deferred |
+| FR-S09 | Search and filter opportunities | Implemented |
+| FR-S10 | View opportunity details | Tested |
+| FR-S11 | Save opportunities for later | Implemented |
 
-An external AI API may be evaluated for natural-language explanations and other grounded AI features. Its use will depend on technical suitability, cost and data privacy considerations.
+### 6.2 Company Management
 
-### 2.4 Technology Rationale
+| ID | Requirement | Status |
+|---|---|---|
+| FR-C01 | Register and log in as a company | Tested |
+| FR-C02 | Create and update a company profile | Implemented |
+| FR-C03 | Publish internship and entry-level opportunities | Tested |
+| FR-C04 | Edit and close existing opportunities | Implemented |
+| FR-C05 | Define required and preferred skills | Tested |
+| FR-C06 | View submitted applications for owned opportunities | Tested |
+| FR-C07 | View candidate matching results and supporting evidence | Tested |
+| FR-C08 | Update application statuses | Tested |
 
-- React and Vite provide a suitable environment for building a responsive and component-based frontend.
-- Python and FastAPI support backend development and provide access to Python's AI and NLP ecosystem.
-- PostgreSQL is appropriate because users, companies, jobs, skills, projects and applications have structured relationships.
-- SQLAlchemy and Alembic support database operations and schema management.
-- A modular monolithic architecture will be used to keep development manageable for an individual developer.
+### 6.3 AI-Powered Matching
 
-Microservices and unnecessary infrastructure complexity are outside the initial scope.
+| ID | Requirement | Status |
+|---|---|---|
+| FR-M01 | Analyse structured job requirements | Tested |
+| FR-M02 | Evaluate relevant candidate profile information | Tested |
+| FR-M03 | Calculate a profile matching score | Tested |
+| FR-M04 | Rank and recommend relevant opportunities | Implemented |
+| FR-M05 | Explain matching results | Tested |
+| FR-M06 | Identify missing skill information | Tested |
+| FR-M07 | Evaluate required and preferred skills separately | Tested |
+| FR-M08 | Categorise matching results as Apply Now, Stretch or Not Yet | Implemented |
 
-## 3. Functional Requirements and Acceptance Criteria
+### 6.4 Skill Evidence Map
 
-Requirements are grouped by user role and system functionality.
+| ID | Requirement | Status |
+|---|---|---|
+| FR-E01 | Associate job requirements with candidate skills | Tested |
+| FR-E02 | Display supporting evidence associated with skills | Tested |
+| FR-E03 | Distinguish self-reported skills | Implemented |
+| FR-E04 | Identify missing profile information | Tested |
+| FR-E05 | Suggest improvements to skill documentation | Tested |
 
-### 3.1 Student Requirements (S)
+The system supports evidence such as academic projects, certificates and GitHub repositories.
 
-| ID | Requirement | Acceptance Criteria | Status |
+Supporting evidence does not constitute independent verification of expertise or authorship.
+
+### 6.5 What-If Skill Simulator
+
+| ID | Requirement | Status |
+|---|---|---|
+| FR-W01 | Select hypothetical skills | Tested |
+| FR-W02 | Recalculate matching results | Tested |
+| FR-W03 | Compare original and simulated matching scores | Tested |
+| FR-W04 | Display hypothetical skill status | Tested |
+| FR-W05 | Preserve the original student profile | Tested |
+
+The simulator evaluates hypothetical changes without permanently adding skills to the candidate's profile.
+
+Simulation results represent changes in profile alignment rather than real-world hiring probabilities.
+
+### 6.6 CV Management
+
+| ID | Requirement | Status |
+|---|---|---|
+| FR-V01 | Populate CV content using profile information | Implemented |
+| FR-V02 | Select a predefined CV template | Implemented |
+| FR-V03 | Edit CV information | Tested |
+| FR-V04 | Preview CV content | Implemented |
+| FR-V05 | Export a CV as a PDF document | Tested |
+| FR-V06 | Save CV information | Tested |
+| FR-V07 | Generate job-specific AI-powered CV suggestions | Tested |
+| FR-V08 | Upload an existing PDF CV | Implemented |
+| FR-V09 | Validate uploaded PDF files | Implemented |
+| FR-V10 | Delete an uploaded CV | Implemented |
+
+The CV builder provides two basic template options: Classic and Modern.
+
+Advanced design editing, automatic CV parsing and direct modification of uploaded PDF documents are outside the current scope.
+
+### 6.7 Application Management
+
+| ID | Requirement | Status |
+|---|---|---|
+| FR-A01 | Submit an internal application with a selected CV | Tested |
+| FR-A02 | View personal application history | Tested |
+| FR-A03 | Manage application statuses according to user permissions | Tested |
+| FR-A04 | Add private application notes | Implemented |
+| FR-A05 | Store and display opportunity deadlines | Implemented |
+| FR-A06 | Organise and track applications by status | Tested |
+| FR-A07 | Access external application websites | Implemented |
+| FR-A08 | Manually confirm an external application | Implemented |
+| FR-A09 | Prevent applications to closed opportunities | Implemented |
+| FR-A10 | Prevent duplicate internal applications | Implemented |
+
+Internal applications are submitted through CareerPath.
+
+External applications are completed on the original website and manually recorded by the student. The system does not automatically submit applications to external websites.
+
+### 6.8 Opportunity Management
+
+| ID | Requirement | Status |
+|---|---|---|
+| FR-J01 | Distinguish company and external listings | Implemented |
+| FR-J02 | Support internal and external application methods | Implemented |
+| FR-J03 | Validate original external application URLs | Implemented |
+| FR-J04 | Display listing source and application method | Implemented |
+| FR-J05 | Exclude expired opportunities from active listings | Implemented |
+| FR-J06 | Prevent duplicate curated external listings | Implemented |
+| FR-J07 | Report invalid or inappropriate listings | Deferred |
+
+### 6.9 Candidate Discovery and Invitations
+
+| ID | Requirement | Status |
+|---|---|---|
+| FR-I01 | Discover consenting candidates | Deferred |
+| FR-I02 | Send application invitations | Deferred |
+| FR-I03 | Notify students about invitations | Deferred |
+| FR-I04 | Accept or decline invitations | Deferred |
+| FR-I05 | View invitation history | Deferred |
+| FR-I06 | Prevent duplicate invitations | Deferred |
+| FR-I07 | Enforce candidate discovery consent | Deferred |
+
+These features remain potential future improvements.
+
+The current prototype prioritises submitted applications rather than direct discovery of candidates who have not applied.
+
+### 6.10 Administrator Management
+
+| ID | Requirement | Status |
+|---|---|---|
+| FR-AD01 | Manage user accounts | Deferred |
+| FR-AD02 | Moderate opportunity listings | Partial |
+| FR-AD03 | Review reported listings | Deferred |
+| FR-AD04 | Suspend accounts or listings | Partial |
+| FR-AD05 | Manually add external opportunities | Implemented |
+| FR-AD06 | Edit or remove external opportunities | Partial |
+| FR-AD07 | Record an initial manual verification date | Implemented |
+| FR-AD08 | Review expired opportunities | Partial |
+
+The administrator's implemented functionality is limited to manual external listing creation and listing closure.
+
+### 6.11 AI Service Integration
+
+| ID | Requirement | Status |
+|---|---|---|
+| FR-AI01 | Generate career guidance using Gemini | Tested |
+| FR-AI02 | Generate guidance using Groq | Tested |
+| FR-AI03 | Use a secondary provider when the primary provider fails | Tested |
+| FR-AI04 | Provide rule-based guidance when external AI is unavailable | Tested |
+| FR-AI05 | Request permission before external AI processing | Implemented |
+| FR-AI06 | Display the response provider and model | Tested |
+| FR-AI07 | Generate guidance without modifying profile information | Implemented |
+| FR-AI08 | Provide advisory warnings for AI-generated suggestions | Tested |
+
+## 7. Non-Functional Requirements
+
+| ID | Requirement | Description | Status |
 |---|---|---|---|
-| FR-S01 | Register and log in | Valid accounts can authenticate successfully. | Planned |
-| FR-S02 | Create and edit profile | Profile changes are saved and displayed correctly. | Planned |
-| FR-S03 | Manage education | Education information can be added and edited. | Planned |
-| FR-S04 | Manage skills | Technical and soft skills can be added and updated. | Planned |
-| FR-S05 | Manage experience | Work experience can be added and edited. | Planned |
-| FR-S06 | Manage projects | Projects and associated skills can be stored. | Planned |
-| FR-S07 | Add portfolio links | Valid GitHub and portfolio links can be stored. | Planned |
-| FR-S08 | Set career preferences | Students can select preferred job roles and interests. | Planned |
-| FR-S09 | Search and filter opportunities | Results correspond to selected search criteria. | Planned |
-| FR-S10 | View job details | Job requirements and application methods are displayed. | Planned |
-| FR-S11 | Save opportunities | Saved opportunities are available in the student's account. | Planned |
+| NFR-01 | Security | Password hashing, authentication and role-based access controls | Implemented |
+| NFR-02 | Privacy | Restrict access to private information and CV documents | Partial |
+| NFR-03 | Usability | Provide a clear interface for students and companies | Tested in prototype workflows |
+| NFR-04 | Performance | Maintain acceptable response times | Not formally evaluated |
+| NFR-05 | Scalability | Support future expansion of users and opportunity listings | Not formally evaluated |
+| NFR-06 | Maintainability | Use modular and organised source code | Implemented |
+| NFR-07 | Explainability | Provide understandable matching results | Tested |
+| NFR-08 | Fairness | Reduce the use of irrelevant personal information in matching | Not formally evaluated |
+| NFR-09 | Responsiveness | Support different screen sizes | Implemented |
+| NFR-10 | Reliability | Provide alternative AI response mechanisms | Tested |
+| NFR-11 | Testability | Support automated and manual testing | Implemented |
+| NFR-12 | AI Integrity | Encourage grounded AI-generated suggestions | Implemented |
+| NFR-13 | Accessibility | Provide labelled inputs and keyboard-accessible controls | Partial |
 
-### 3.2 Company Requirements (C)
+The prototype has not undergone comprehensive production security, privacy, performance or accessibility assessments.
 
-| ID | Requirement | Acceptance Criteria | Status |
-|---|---|---|---|
-| FR-C01 | Company registration and login | Company accounts can authenticate successfully. | Planned |
-| FR-C02 | Manage company profile | Company information can be created and updated. | Planned |
-| FR-C03 | Publish job opportunities | Authorised companies can publish valid listings. | Planned |
-| FR-C04 | Edit and close listings | Companies can update or close their own listings. | Planned |
-| FR-C05 | Define job requirements | Required and preferred skills can be specified. | Planned |
-| FR-C06 | Review applicants | Companies can view applications to their own listings. | Planned |
-| FR-C07 | View matching information | Matching explanations are available for authorised applications. | Planned |
+## 8. Matching Methodology
 
-### 3.3 AI Job Matching Requirements (M)
+The matching system combines structured skill analysis with natural language processing.
 
-| ID | Requirement | Acceptance Criteria | Status |
-|---|---|---|---|
-| FR-M01 | Analyse job requirements | Required and preferred qualifications are identified. | Planned |
-| FR-M02 | Analyse candidate profiles | Relevant skills, education, projects and experience are considered. | Planned |
-| FR-M03 | Calculate match score | A consistent, documented matching method produces a score. | Planned |
-| FR-M04 | Recommend opportunities | Opportunities are ranked according to profile relevance. | Planned |
-| FR-M05 | Explain matching results | Explanations refer to actual profile and job information. | Planned |
-| FR-M06 | Identify skill gaps | Missing requirements and missing evidence are distinguished. | Planned |
-| FR-M07 | Categorise suitability | Apply Now, Stretch and Not Yet categories can be displayed with explanations. | Planned |
-| FR-M08 | Handle insufficient information | The system requests additional information rather than generating unsupported recommendations. | Planned |
+The final score is calculated using:
 
-### 3.4 Skill Evidence Map Requirements (E)
+- Weighted skill alignment: 85%
+- TF-IDF cosine text similarity: 15%
 
-| ID | Requirement | Acceptance Criteria | Status |
-|---|---|---|---|
-| FR-E01 | Associate skills with job requirements | Relevant candidate skills are connected to job requirements. | Planned |
-| FR-E02 | Identify supporting evidence | Related projects or experience are displayed. | Planned |
-| FR-E03 | Distinguish self-reported skills | Skills without supporting evidence are labelled accordingly. | Planned |
-| FR-E04 | Identify insufficient evidence | Missing or insufficient supporting information is highlighted. | Planned |
-| FR-E05 | Suggest evidence improvements | Suggestions are based on actual profile and job information. | Planned |
+Required skills receive twice the weight of preferred skills with the same importance level.
 
-### 3.5 CV Management Requirements (V)
+Skill credit is assigned as follows:
 
-| ID | Requirement | Acceptance Criteria | Status |
-|---|---|---|---|
-| FR-V01 | Upload existing CV | Students can upload a PDF CV. | Planned |
-| FR-V02 | Manage CV information | Extracted or manually entered information can be reviewed and edited. | Planned |
-| FR-V03 | Generate CV from profile | A basic CV can be generated using profile information. | Planned |
-| FR-V04 | Select CV template | One or two predefined templates are available. | Planned |
-| FR-V05 | Preview and export CV | Students can preview and download a readable PDF. | Planned |
-| FR-V06 | Generate job-specific suggestions | Optional suggestions use actual profile information and job requirements and require user approval. | Planned |
-
-Advanced CV design tools, automatic multilingual translation and extensive template customisation are outside the initial scope.
-
-### 3.6 Application Management Requirements (A)
-
-| ID | Requirement | Acceptance Criteria | Status |
-|---|---|---|---|
-| FR-A01 | Submit internal application | A valid application can be submitted through CareerPath. | Planned |
-| FR-A02 | Record external applications | Students can record applications completed on external websites. | Planned |
-| FR-A03 | View application history | Students can review their own applications. | Planned |
-| FR-A04 | Track application status | Application statuses can be managed and displayed. | Planned |
-| FR-A05 | Add private notes | Students can save notes about applications. | Planned |
-| FR-A06 | Prevent duplicate applications | Repeated internal submissions are rejected. | Planned |
-| FR-A07 | Prevent applications to closed listings | Closed opportunities do not accept new applications. | Planned |
-
-### 3.7 Job Management Requirements (J)
-
-| ID | Requirement | Acceptance Criteria | Status |
-|---|---|---|---|
-| FR-J01 | Manage listing sources | Company and external listings are identified separately. | Planned |
-| FR-J02 | Define application methods | Internal and external application methods are clearly specified. | Planned |
-| FR-J03 | Store original application URL | External listings include a valid application destination. | Planned |
-| FR-J04 | Display job information | Relevant location, duration, requirements and other available details are displayed. | Planned |
-| FR-J05 | Manage expired listings | Expired listings are excluded from active recommendations. | Planned |
-
-External listings will be manually curated by administrators. Automated job scraping and ingestion are outside the initial scope.
-
-### 3.8 Administration Requirements (AD)
-
-| ID | Requirement | Acceptance Criteria | Status |
-|---|---|---|---|
-| FR-AD01 | Manage user accounts | Administrators can review and manage accounts. | Planned |
-| FR-AD02 | Moderate job listings | Inappropriate listings can be reviewed and removed. | Planned |
-| FR-AD03 | Add external listings | Permitted external opportunities can be added manually. | Planned |
-| FR-AD04 | Verify listing information | Source and last verification date are recorded. | Planned |
-
-## 4. Optional Future Feature
-
-### 4.1 What-If Skill Simulator
-
-This feature is not part of the mandatory initial implementation.
-
-If development time allows, students will be able to select a hypothetical skill and compare their original matching results with a simulated profile.
-
-| ID | Requirement | Acceptance Criteria | Priority |
-|---|---|---|---|
-| FR-W01 | Select hypothetical skills | Selected skills are added to a temporary scenario. | Could |
-| FR-W02 | Recalculate matching | The same matching method evaluates the hypothetical scenario. | Could |
-| FR-W03 | Compare results | Original and simulated results are displayed. | Could |
-| FR-W04 | Explain changes | Changes in matching results are explained. | Could |
-| FR-W05 | Preserve original profile | Simulations do not modify the actual profile. | Could |
-
-Simulated skills must never be treated as demonstrated or verified skills.
-
-## 5. Non-Functional Requirements
-
-| ID | Requirement | Acceptance Criteria | Status |
-|---|---|---|---|
-| NFR-01 | Security | Passwords are securely hashed and access is authorised. | Planned |
-| NFR-02 | Privacy | Student profiles and CVs are private by default. | Planned |
-| NFR-03 | Usability | Essential workflows can be completed through a clear interface. | Planned |
-| NFR-04 | Performance | API and matching response times are evaluated under documented test conditions. | Planned |
-| NFR-05 | Maintainability | Code is organised into understandable modules. | Planned |
-| NFR-06 | Explainability | Matching results include supporting explanations. | Planned |
-| NFR-07 | Fairness | Controlled tests examine the effect of irrelevant personal attributes. | Planned |
-| NFR-08 | Responsiveness | Essential features work on desktop, tablet and mobile. | Planned |
-| NFR-09 | Reliability | Invalid input and errors do not corrupt stored information. | Planned |
-| NFR-10 | Testability | Critical business logic has automated tests. | Planned |
-| NFR-11 | AI Integrity | The system does not invent candidate qualifications or supporting evidence. | Planned |
-
-## 6. Business Rules
-
-- The initial market is Germany.
-- Company listings and manually curated external listings must be distinguishable.
-- External applications are completed on the original employer website.
-- Internal applications are submitted through CareerPath.
-- Students must be able to control access to their profile information.
-- Matching scores are advisory indicators, not probabilities of employment.
-- Required and preferred qualifications must be evaluated separately.
-- Self-reported skills must not automatically be considered verified.
-- Projects and experience are supporting evidence, not independent proof of expertise.
-- Missing information must not be interpreted as proof that a candidate lacks a skill.
-- AI-generated recommendations must be grounded in available profile and job information.
-- Students retain control over CV content and application decisions.
-
-## 7. User Workflows
-
-**Student Workflow**
-
-Register → Complete Profile → Add Skills and Projects → Upload or Create CV → Select Career Interests → Explore Opportunities → Review Matching Results and Skill Evidence → Apply Internally or Externally → Track Applications.
-
-**Company Workflow**
-
-Register → Create Company Profile → Publish Opportunity → Review Applicants → Review Relevant Matching Information → Manage Applications.
-
-**Administrator Workflow**
-
-Manage Accounts → Review Reports → Moderate Listings → Add and Verify Permitted External Opportunities.
-
-## 8. Testing and Evaluation Strategy
-
-The project will be evaluated through:
-
-- Unit testing of backend functionality.
-- Integration testing of API and database operations.
-- Authentication and access-control testing.
-- Frontend workflow testing.
-- AI matching evaluation using representative synthetic candidate profiles and job descriptions.
-- Comparison of matching results against manually prepared reference examples.
-- Evaluation of explanation accuracy and evidence classification.
-- Testing of missing-information handling.
-- Controlled fairness testing.
-
-The evaluation will discuss the limitations of the selected AI approach and will not claim to predict real recruitment outcomes.
-
-## 9. Feature Prioritisation
-
-| Priority | Features |
+| Skill Status | Credit |
 |---|---|
-| Must Have | Authentication, student profiles, company profiles, job management, job search, AI matching, match explanations, Skill Evidence Map, internal/external applications and tracking. |
-| Should Have | PDF CV upload, basic CV builder, basic administrative listing moderation and job-specific suggestions. |
-| Could Have | What-If Skill Simulator and additional company-candidate discovery functionality. |
-| Future | Advanced GitHub analysis, automated CV parsing, multilingual CV generation, automatic rejection feedback, automated job ingestion, messaging and advanced recruitment analytics. |
+| Supporting evidence | 1.0 |
+| Self-reported skill | 0.7 |
+| Hypothetical skill without evidence | 0.7 |
+| Missing information | 0.0 |
 
-The initial implementation will prioritise the Must Have requirements. Should Have features will be implemented after the core system is functional. Could Have and Future features will not delay completion of the initial version.
+Matching levels are defined as:
 
-## 10. Requirement Status Lifecycle
-
-Each requirement is tracked using one of four statuses. Statuses must be updated as development progresses.
-
-| Status | Meaning |
+| Category | Condition |
 |---|---|
-| Planned | Not yet started |
-| In Progress | Implementation has started |
-| Implemented | Code is complete but verification is not complete |
-| Tested | Relevant tests have passed |
+| Apply Now | Score of at least 70% with no missing required skills |
+| Stretch | Other scores of at least 40% |
+| Not Yet | Score below 40% |
 
-All requirements initially begin as Planned. Status changes should be committed to Git together with the related implementation or test changes.
+These categories are advisory and do not prevent students from applying.
 
-## 11. Future Development
+## 9. AI Provider Architecture
 
-Possible future improvements include:
-- Expanded job markets beyond Germany.
-- More advanced skill simulations.
-- Additional CV templates and languages.
-- More detailed GitHub project analysis.
-- Improved company recruitment workflows.
-- Additional AI-supported career guidance.
+CareerPath uses two external AI providers and a local fallback mechanism.
 
-These features are outside the initial implementation scope and may be considered after the core application has been completed and evaluated.
+### Primary Provider
+
+Google Gemini
+
+Model: gemini-3.5-flash-lite
+
+### Secondary Provider
+
+Groq
+
+Model: openai/gpt-oss-20b
+
+### Local Fallback
+
+A deterministic rule-based response is available when both external providers fail or external processing is not permitted.
+
+The numerical matching score is calculated independently of the generative AI services.
+
+The external AI prompt contains a limited skill summary, including skill names, requirement type and evidence status. It does not contain the student's full CV, contact details or supporting evidence URLs.
+
+AI-generated suggestions require user review and do not automatically modify candidate information.
+
+## 10. Business Rules
+
+- Students can view and manage their own profiles and applications.
+- Companies can review submitted applications for their own opportunities.
+- Internal applications require an available CV.
+- External applications are completed outside CareerPath.
+- External application progress is manually reported by the student.
+- Companies manage the status of internal applications, while eligible student withdrawals are supported.
+- Supporting evidence is not treated as independent verification.
+- Missing profile information does not necessarily indicate a missing skill.
+- Hypothetical skills do not modify stored profiles.
+- Matching results do not represent hiring probabilities.
+- AI-generated suggestions must be reviewed before use.
+- Uploaded CVs are stored separately from public project files.
+- API keys and database credentials must not be included in version control.
+
+## 11. Testing and Evaluation
+
+The following testing approaches are used:
+
+- Unit testing
+- Manual API testing
+- Manual end-to-end testing
+- AI provider integration testing
+- Static code analysis
+- Frontend production build verification
+
+### Observed Test Results
+
+| Test Scenario | Result |
+|---|---|
+| Student registration and login | Passed |
+| Company registration and login | Passed |
+| Opportunity creation | Passed |
+| Evidence-based matching | Passed |
+| Skill Evidence Map | Passed |
+| What-If Skill Simulator — SQL scenario | Passed |
+| Profile preservation after simulation | Passed |
+| Gemini AI response generation | Passed |
+| Groq AI response generation | Passed |
+| AI fallback mechanism | Passed |
+| CV PDF generation | Passed |
+| Internal application submission | Passed |
+| Company applicant review | Passed |
+| Submitted CV download | Passed |
+| Application status update | Passed |
+| ESLint verification | Passed |
+| Frontend production build | Passed |
+
+The demonstration profile initially received a matching score of 47.5%.
+
+The hypothetical addition of SQL increased the score to 69.2%, representing a change of 21.7 percentage points.
+
+The original student profile remained unchanged.
+
+Additional negative testing, external listing verification, formal usability evaluation and larger-scale performance testing are not considered fully completed.
+
+## 12. Current Limitations
+
+- The system has been evaluated primarily using synthetic profiles and opportunities.
+- External application completion cannot be independently verified.
+- Skill evidence does not independently verify a candidate's expertise.
+- AI-generated guidance may contain inaccurate or unsuitable suggestions.
+- The CV builder supports limited template customisation.
+- Existing PDF CVs are not automatically parsed.
+- Large-scale performance and fairness evaluations have not been completed.
+- Production deployment and comprehensive security and privacy assessments remain outside the current scope.
+
+## 13. Future Development
+
+Potential future improvements include:
+
+- Automated job listing integration
+- Consent-based candidate discovery
+- Company-to-student application invitations
+- Automatic CV information extraction
+- Advanced CV customisation
+- Multilingual support
+- Extended administrator functionality
+- Additional matching techniques
+- Larger-scale matching evaluation
+- International market expansion
+- Production deployment

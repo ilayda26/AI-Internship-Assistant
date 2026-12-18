@@ -1,0 +1,4 @@
+scikit-learn
+reportlab
+pypdf
+python-multipart
